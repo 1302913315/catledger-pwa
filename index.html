@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f178a6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="猫猫记账" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>猫猫记账</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/cat-icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <img class="avatar" src="assets/cat-icon-192.png" alt="猫猫记账图标" />
+        <div>
+          <h1>猫猫记账</h1>
+          <p>今天也要温柔地照顾钱包</p>
+        </div>
+      </header>
+
+      <main id="view"></main>
+
+      <nav class="tabs" aria-label="主导航">
+        <button class="tab active" data-view="home" type="button">首页</button>
+        <button class="tab" data-view="records" type="button">明细</button>
+        <button class="tab" data-view="stats" type="button">统计</button>
+        <button class="tab" data-view="tools" type="button">工具</button>
+      </nav>
+    </div>
+
+    <dialog id="entryDialog">
+      <form id="entryForm" method="dialog">
+        <div class="dialog-head">
+          <h2>记一笔</h2>
+          <button class="icon-button" value="cancel" type="submit" aria-label="关闭">×</button>
+        </div>
+
+        <label>
+          类型
+          <select name="type">
+            <option value="expense">支出</option>
+            <option value="income">收入</option>
+            <option value="transfer">转账</option>
+          </select>
+        </label>
+
+        <label>
+          金额
+          <input name="amount" inputmode="decimal" placeholder="36.50" required />
+        </label>
+
+        <label>
+          分类
+          <select name="category"></select>
+        </label>
+
+        <label>
+          账户
+          <select name="account"></select>
+        </label>
+
+        <label>
+          日期
+          <input name="date" type="date" required />
+        </label>
+
+        <label>
+          备注
+          <textarea name="note" rows="3" placeholder="午饭、奶茶、工资..."></textarea>
+        </label>
+
+        <label>
+          标签
+          <input name="tags" placeholder="旅行 报销" />
+        </label>
+
+        <label class="inline">
+          <input name="reimbursed" type="checkbox" />
+          报销/退款不计入预算
+        </label>
+
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">取消</button>
+          <button class="primary" id="saveEntry" value="default" type="submit">保存</button>
+        </div>
+      </form>
+    </dialog>
+
+    <input id="csvInput" type="file" accept=".csv,text/csv,text/plain" hidden />
+    <script src="app.js"></script>
+  </body>
+</html>
